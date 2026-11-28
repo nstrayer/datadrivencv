@@ -43,7 +43,7 @@ use_ddcv_template <- function(
     no_changes_made <- readr::read_file(output_loc) == template_text
 
     if(no_changes_made & warn_about_no_change){
-      warning(glue::glue("{file_name} already exists and there are no differences with the current version."))
+      warning(glue::glue("{output_file_name} already exists and there are no differences with the current version."))
     }
   }
 
