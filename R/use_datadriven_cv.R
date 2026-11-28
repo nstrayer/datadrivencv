@@ -66,7 +66,7 @@ use_datadriven_cv <- function(full_name = "Sarah Arcos",
                               use_network_logo = TRUE,
                               open_files = TRUE){
 
-  if(is.character(which_files) && which_files == "all"){
+  if(is.character(which_files) && length(which_files) == 1 && which_files == "all"){
     which_files <- c("cv.rmd", "dd_cv.css", "resume.rmd", "dd_resume.css", "render_cv.r", "cv_printing_functions.r")
   }
   # Make case-insensitive
@@ -75,7 +75,8 @@ use_datadriven_cv <- function(full_name = "Sarah Arcos",
   if("cv.rmd" %in% which_files){
     # Sets the main Rmd template
     use_ddcv_template(
-      file_name = "cv.rmd",
+      file_name = "cv.Rmd",
+      output_file_name = "cv.rmd",
       params = list(
         full_name = full_name,
         data_location = data_location,
@@ -95,14 +96,15 @@ use_datadriven_cv <- function(full_name = "Sarah Arcos",
     use_ddcv_template(
       file_name = "dd_cv.css",
       output_dir = output_dir,
-      create_output_dir
+      create_output_dir = create_output_dir
     )
   }
 
   if("resume.rmd" %in% which_files){
     # Sets the main Rmd template
     use_ddcv_template(
-      file_name = "resume.rmd",
+      file_name = "resume.Rmd",
+      output_file_name = "resume.rmd",
       params = list(
         full_name = full_name,
         data_location = data_location,
@@ -122,24 +124,26 @@ use_datadriven_cv <- function(full_name = "Sarah Arcos",
     use_ddcv_template(
       file_name = "dd_resume.css",
       output_dir = output_dir,
-      create_output_dir
+      create_output_dir = create_output_dir
     )
   }
 
   if("render_cv.r" %in% which_files){
     use_ddcv_template(
-      file_name = "render_cv.r",
+      file_name = "render_cv.R",
+      output_file_name = "render_cv.r",
       output_dir = output_dir,
-      create_output_dir,
+      create_output_dir = create_output_dir,
       open_after_making = open_files
     )
   }
 
   if("cv_printing_functions.r" %in% which_files){
     use_ddcv_template(
-      file_name = "cv_printing_functions.r",
+      file_name = "CV_printing_functions.R",
+      output_file_name = "cv_printing_functions.r",
       output_dir = output_dir,
-      create_output_dir
+      create_output_dir = create_output_dir
     )
   }
 
